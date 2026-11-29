@@ -85,7 +85,7 @@ h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em;text-wrap:balan
 /* 버튼 */
 .g-b{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:32px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:12.5px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
 .g-b:hover{border-color:#b9c3d1}
-.g-b.k{background:var(--kakao);border-color:#e6cf00;color:#191600}.g-b.tm{background:#ef4123;border-color:#d63215;color:#fff}
+.g-b.k{background:var(--kakao);border-color:#e6cf00;color:#191600}.g-b.tm{background:#ef4123;border-color:#d63215;color:#fff}.noTmap .g-b.tm{display:none!important}
 .g-b.ok{background:var(--ok);border-color:var(--ok);color:#fff}
 .g-b.jd{background:#1f3352;border-color:#1f3352;color:#fff}
 .g-b.s{min-height:26px;padding:0 8px;font-size:11.5px;border-radius:5px}
@@ -337,7 +337,7 @@ function xPop(x){return `<div class="pop tx"><h3>${x.id}<span>추가 · 일정 �
 function renderExtra(){const E=D.extra||[];if(!E.length)return;document.getElementById('extra').innerHTML=`<header><h2>추가 ${E.length}개소 · 11/30 2팀</h2><span>상세위치도·현장사진 (11/22)</span></header>`+E.map(x=>`<article class="g-xc"><div class="g-xc-h"><b>${x.id}</b><span>${esc(short(x.addr))}</span></div><div class="g-xc-m">인접지번 ${esc(x.adj)} · ${esc(x.jimok)} · 매설물 ${x.bur.filter(b=>!/ X/.test(b)).join(', ')||'없음'}${x.contact?' · '+esc(x.contact):''}</div>${x.chk?`<div class="g-xc-w">${esc(x.chk)}</div>`:''}${xStrip(x)}<div class="g-xc-b"><a class="g-b s k" href="${x.kakao}" target="_blank" rel="noopener">카카오맵</a><a class="g-b s kn" href="${naviURL(x)}" target="_blank" rel="noopener">카카오내비<small>대형차</small></a><button type="button" class="g-b s" data-xfocus="${x.no}">지도에서 보기</button></div></article>`).join('')}
 let LB={x:null,i:0};
 function lbShow(){const x=LB.x,o=x.map?1:0,all=(x.map?[x.map]:[]).concat(x.photos),el=document.getElementById('lb');LB.i=(LB.i+all.length)%all.length;el.querySelector('img').src=all[LB.i];el.querySelector('p').textContent=`${x.id} · ${o&&LB.i===0?'상세위치도':(x.labels?x.labels[LB.i-o]:'현장사진 '+(LB.i-o+1))} (${LB.i+1}/${all.length})`;el.classList.add('on')}
-const IS_AND=/Android/i.test(navigator.userAgent);function tmapUrl(r){const q='goalname='+encodeURIComponent(r.id)+'&goalx='+r.lon+'&goaly='+r.lat;return IS_AND?'intent://route?'+q+'#Intent;scheme=tmap;package=com.skt.tmap.ku;end':'tmap://route?'+q}
+const IS_AND=/Android/i.test(navigator.userAgent);if(!/github[.]io$/.test(location.hostname))document.documentElement.classList.add('noTmap');function tmapUrl(r){const q='goalname='+encodeURIComponent(r.id)+'&goalx='+r.lon+'&goaly='+r.lat;return IS_AND?'intent://route?'+q+'#Intent;scheme=tmap;package=com.skt.tmap.ku;end':'tmap://route?'+q}
 function poiPop(title,body,kakao,foot){return `<div class="pop"><h3 class="p">${esc(title)}</h3><div class="m">${body}</div><div class="btns"><a class="g-b k" href="${kakao}" target="_blank" rel="noopener">카카오 길안내</a></div>${foot?`<div class="w">${foot}</div>`:''}</div>`}
 function init(){
   if(!window.L){const n=document.getElementById('notice');n.textContent='지도 라이브러리를 불러오지 못했습니다. 목록의 카카오 길안내는 그대로 쓸 수 있습니다.';n.style.display='block';return}
