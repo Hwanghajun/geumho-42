@@ -61,7 +61,7 @@ h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em;text-wrap:balan
 .g-prog{margin-top:12px;display:grid;gap:5px}
 .g-pg-sum{display:flex;align-items:baseline;gap:8px;font-size:12px;color:#a9b8cf;margin-bottom:2px}
 .g-pg-sum b{font:600 20px/1 var(--fn);color:#fff}.g-pg-sum i{font-style:normal;margin-left:auto;font:600 13px/1 var(--fn);color:#fff}
-.g-pg-row{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:6px;font-size:9.5px;color:#c7d2e3}
+.g-pg-row{display:grid;grid-template-columns:66px 1fr;align-items:center;gap:6px;font-size:9.5px;color:#c7d2e3}
 .g-pg-row span b{font-family:var(--fn);font-weight:600;color:#fff}
 .g-cells{display:flex;gap:1.5px;height:9px}
 .g-cells i{flex:1;border-radius:1.5px;background:rgba(255,255,255,.16)}
@@ -423,14 +423,15 @@ function renderTop(){
   else if(now0>last)dd.innerHTML='계획 일정 지남';
   else{const i=days.findIndex(isToday);if(i>=0)dd.innerHTML=`작업 <b>${i+1}</b>일차 / ${days.length}일`;else{const nx=days.find(d=>dt(d)>now0);dd.innerHTML=`다음 작업 <b>${nx}</b>`}}
   const pct=Math.round(DONE.size/rows.length*1000)/10;
-  document.getElementById('prog').innerHTML=`<div class="g-pg-sum">완료 <b>${DONE.size}</b> / ${rows.length}공<i>${pct}%</i></div>`+TEAMS.map(t=>{const o=order(t),nx=nextOf(t),dn=o.filter(r=>DONE.has(r.id)).length;
-    return `<div class="g-pg-row ${TK(t)}"><span>${TN(t)} <b>${dn}/${o.length}</b></span><div class="g-cells" role="img" aria-label="${TN(t)} ${o.length}공 중 ${dn}공 완료">${o.map(r=>`<i class="${DONE.has(r.id)?'d':r===nx?'n':''}"></i>`).join('')}</div></div>`}).join('');
+  document.getElementById('prog').innerHTML=`<div class="g-pg-sum">완료 <b>${DONE.size}</b> / ${rows.length}공<i>${pct}%</i></div>`+TEAMS.flatMap(t=>{const oa=order(t),nx=nextOf(t);return (t.startsWith('2')?[['2팀(구)',oa.filter(r=>OLD2.has(r.date))],['2팀(신)',oa.filter(r=>!OLD2.has(r.date))]]:[[TN(t),oa]]).map(([lb,o])=>{const dn=o.filter(r=>DONE.has(r.id)).length;
+    return `<div class="g-pg-row ${TK(t)}"><span>${lb} <b>${dn}/${o.length}</b></span><div class="g-cells" role="img" aria-label="${lb} ${o.length}공 중 ${dn}공 완료">${o.map(r=>`<i class="${DONE.has(r.id)?'d':r===nx?'n':''}"></i>`).join('')}</div></div>`})}).join('');
 }
+const OLD2=new Set(['11/23','11/24','11/25','11/26','11/27']);
 function renderNext(){
   document.getElementById('next').innerHTML=TEAMS.map(t=>{const o=order(t),r=nextOf(t),k=TK(t);
     if(!r)return `<article class="g-nx fin ${k}">${TN(t)} ${o.length}공<br>${haltOf(t)&&t.startsWith('2')?haltOf(t):'전체 완료'}</article>`;
     const tg=tags(r);
-    return `<article class="g-nx ${k}" data-focus="${r.no}"><div class="g-nx-h"><b>${TN(t)} ${LEAD(t)}</b><span>${r.tseq}/${o.length}</span></div><div class="g-nx-l"><span class="g-wipb">${haltOf(t)?'■ '+haltOf(t):(RESTART[r.id]?'▶ '+RESTART[r.id]+' 출발':'● 작업중')}</span></div><div class="g-nx-id">${r.id}</div><div class="g-nx-a">${esc(short(r.addr))}</div><div class="g-nx-m">${r.date}(${r.dow}) · ${r.id===START.id?'<b style="color:var(--ink)">'+START.time+' 작업 시작</b>':r.road!=null?'이동 '+r.road+' km':'팀 첫 지점'}</div>${tg.length?`<div class="g-nx-w"><b>${tg.map(x=>x[0]).join(' · ')}</b><br>${esc(r.note)}</div>`:''}${(r.survey?`<div class="g-sv"><b>📋 현장답사 11/27</b>${r.survey.map(x=>`<div class="${x[0]==='⚠'?'wa':''}">${esc(x)}</div>`).join('')}</div>`:'')}<div class="g-nx-b"><a class="g-b kn" href="${naviURL(r)}" target="_blank" rel="noopener">내비<small>큰길</small></a><a class="g-b k" href="${r.kakao}" target="_blank" rel="noopener">카카오맵</a><a class="g-b tm" href="${tmapUrl(r)}">티맵</a><button class="g-b ok" data-done="${r.id}">완료</button></div></article>`}).join('');
+    return `<article class="g-nx ${k}" data-focus="${r.no}"><div class="g-nx-h"><b>${TN(t)} ${LEAD(t)}</b><span>${t.startsWith('2')?(o.filter(x=>!OLD2.has(x.date)).indexOf(r)+1)+'/'+o.filter(x=>!OLD2.has(x.date)).length:r.tseq+'/'+o.length}</span></div><div class="g-nx-l"><span class="g-wipb">${haltOf(t)?'■ '+haltOf(t):(RESTART[r.id]?'▶ '+RESTART[r.id]+' 출발':'● 작업중')}</span></div><div class="g-nx-id">${r.id}</div><div class="g-nx-a">${esc(short(r.addr))}</div><div class="g-nx-m">${r.date}(${r.dow}) · ${r.id===START.id?'<b style="color:var(--ink)">'+START.time+' 작업 시작</b>':r.road!=null?'이동 '+r.road+' km':'팀 첫 지점'}</div>${tg.length?`<div class="g-nx-w"><b>${tg.map(x=>x[0]).join(' · ')}</b><br>${esc(r.note)}</div>`:''}${(r.survey?`<div class="g-sv"><b>📋 현장답사 11/27</b>${r.survey.map(x=>`<div class="${x[0]==='⚠'?'wa':''}">${esc(x)}</div>`).join('')}</div>`:'')}<div class="g-nx-b"><a class="g-b kn" href="${naviURL(r)}" target="_blank" rel="noopener">내비<small>큰길</small></a><a class="g-b k" href="${r.kakao}" target="_blank" rel="noopener">카카오맵</a><a class="g-b tm" href="${tmapUrl(r)}">티맵</a><button class="g-b ok" data-done="${r.id}">완료</button></div></article>`}).join('');
 }
 function renderChips(){
   const nChk=rows.filter(r=>tags(r).length).length,nTodo=rows.length-DONE.size;
