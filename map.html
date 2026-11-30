@@ -410,7 +410,9 @@ function init(){
     const fb=L.DomUtil.create('button','fit',d);fb.type='button';fb.textContent='전체 보기';fb.onclick=fit;return d};ctl.addTo(map);
   const lgd=L.control({position:'bottomright'});lgd.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='<span><i class="chip" style="background:#1f5fd6"></i>1팀</span><span><i class="chip" style="background:#e3262f"></i>2팀</span><span><i class="chip" style="background:#13955a"></i>3팀</span><span><i class="chip" style="background:#8a3fd1"></i>4팀</span><span class="ck"><b style="color:#e11d2a">✕</b> 완료</span><button class="lgi" type="button" title="표시 설명" aria-label="표시 설명">ⓘ</button><div class="lgx" hidden>실선 하루 동선 · 점선 다음날 첫 공으로 이동<br>주황 점 지장물 확인 · 테두리 깜박임 다음 공</div>';L.DomEvent.disableClickPropagation(d);d.querySelector('.lgi').onclick=()=>{const x=d.querySelector('.lgx');x.hidden=!x.hidden};return d};lgd.addTo(map);
   fit()}
-const showL=(d,t)=>(F.team==='all'||F.team===t)&&(F.date==='all'||F.date===d);
+const OLD2=new Set(['11/23','11/24','11/25','11/26','11/27']);
+const tMatch=(d,t)=>F.team==='all'||F.team===t||(F.team==='2팀(구)'&&t.startsWith('2')&&OLD2.has(d))||(F.team==='2팀(신)'&&t.startsWith('2')&&!OLD2.has(d));
+const showL=(d,t)=>tMatch(d,t)&&(F.date==='all'||F.date===d);
 function fit(){if(!map)return;const pts=rows.filter(r=>showL(r.date,r.team)).map(r=>[r.lat,r.lon]);if(pts.length)map.fitBounds(pts,{padding:[34,34],maxZoom:14})}
 function focusHole(no){const m=markers[no];if(!map||!m)return;if(mobile())document.getElementById('map').scrollIntoView({behavior:'smooth',block:'start'});map.setView(m.getLatLng(),Math.max(map.getZoom(),14));m.openPopup()}
 const match=r=>showL(r.date,r.team)&&(!F.todo||!DONE.has(r.id))&&(!F.chk||tags(r).length>0)&&(!F.q||(r.id+' '+r.no+' '+r.addr).toLowerCase().includes(F.q));
@@ -426,7 +428,6 @@ function renderTop(){
   document.getElementById('prog').innerHTML=`<div class="g-pg-sum">완료 <b>${DONE.size}</b> / ${rows.length}공<i>${pct}%</i></div>`+TEAMS.flatMap(t=>{const oa=order(t),nx=nextOf(t);return (t.startsWith('2')?[['2팀(구)',oa.filter(r=>OLD2.has(r.date))],['2팀(신)',oa.filter(r=>!OLD2.has(r.date))]]:[[TN(t),oa]]).map(([lb,o])=>{const dn=o.filter(r=>DONE.has(r.id)).length;
     return `<div class="g-pg-row ${TK(t)}"><span>${lb} <b>${dn}/${o.length}</b></span><div class="g-cells" role="img" aria-label="${lb} ${o.length}공 중 ${dn}공 완료">${o.map(r=>`<i class="${DONE.has(r.id)?'d':r===nx?'n':''}"></i>`).join('')}</div></div>`})}).join('');
 }
-const OLD2=new Set(['11/23','11/24','11/25','11/26','11/27']);
 function renderNext(){
   document.getElementById('next').innerHTML=TEAMS.map(t=>{const o=order(t),r=nextOf(t),k=TK(t);
     if(!r)return `<article class="g-nx fin ${k}">${TN(t)} ${o.length}공<br>${haltOf(t)&&t.startsWith('2')?haltOf(t):'전체 완료'}</article>`;
@@ -435,7 +436,7 @@ function renderNext(){
 }
 function renderChips(){
   const nChk=rows.filter(r=>tags(r).length).length,nTodo=rows.length-DONE.size;
-  document.getElementById('chipA').innerHTML=[['all','전체',rows.length,''],...TEAMS.map(t=>[t,TN(t),order(t).length,TK(t)])].map(([v,l,n,k])=>`<button type="button" data-team="${v}" class="${k}${F.team===v?' on':''}">${k?'<span class="dot"></span>':''}${l}<b>${n}</b></button>`).join('')+`<button type="button" class="tg${F.todo?' on':''}" data-tg="todo" aria-pressed="${F.todo}">미완료<b>${nTodo}</b></button><button type="button" class="tg${F.chk?' on':''}" data-tg="chk" aria-pressed="${F.chk}">확인사항<b>${nChk}</b></button>`;
+  document.getElementById('chipA').innerHTML=[['all','전체',rows.length,''],...TEAMS.flatMap(t=>t.startsWith('2')?[['2팀(구)','2팀(구)',order(t).filter(r=>OLD2.has(r.date)).length,TK(t)],['2팀(신)','2팀(신)',order(t).filter(r=>!OLD2.has(r.date)).length,TK(t)]]:[[t,TN(t),order(t).length,TK(t)]])].map(([v,l,n,k])=>`<button type="button" data-team="${v}" class="${k}${F.team===v?' on':''}">${k?'<span class="dot"></span>':''}${l}<b>${n}</b></button>`).join('')+`<button type="button" class="tg${F.todo?' on':''}" data-tg="todo" aria-pressed="${F.todo}">미완료<b>${nTodo}</b></button><button type="button" class="tg${F.chk?' on':''}" data-tg="chk" aria-pressed="${F.chk}">확인사항<b>${nChk}</b></button>`;
   document.getElementById('chipB').innerHTML=`<button type="button" data-date="all" class="${F.date==='all'?'on':''}">전체 일정</button>`+days.map(d=>{const w=rows.find(r=>r.date===d).dow;return `<button type="button" data-date="${d}" class="${F.date===d?'on':''}${isToday(d)?' now':''}">${d}<b>${isToday(d)?'오늘':w}</b></button>`}).join('');
 }
 function renderList(){
