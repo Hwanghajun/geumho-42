@@ -871,7 +871,7 @@ window.kakaoSend=function(text,btn){
 (function(){
 const R=(typeof D!=='undefined'&&D.rows)?D.rows:[];
 const TOTAL=R.length;
-const CREW={"1팀":"손두기(작업지휘자), 안병길(시추운전원), 김기현(작업자), 김준식(유도자)","2팀":"이용호(현장관리)","3팀":"홍경식(현장관리), 유상민(시추운전원), 종민석(작업자), 전익종(급수차)","4팀":"송용건(현장관리), 이송배(시추운전원), 이철은(작업자), 김구연(급수차)"};
+const CREW={"1팀":"손두기(작업지휘자), 안병길(시추운전원), 김기현(작업자), 김준식(유도자)","2팀":"이용호(현장관리), 이재완(시추운전원)","3팀":"홍경식(현장관리), 유상민(시추운전원), 종민석(작업자), 전익종(급수차)","4팀":"송용건(현장관리), 이송배(시추운전원), 이철은(작업자), 김구연(급수차)"};
 const dates=[...new Set(R.map(r=>r.date))].sort((a,b)=>{const f=x=>{const[m,d]=x.split('/');return +m*100+ +d};return f(a)-f(b)});
 const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const $=id=>document.getElementById(id);
