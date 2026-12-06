@@ -537,10 +537,10 @@ async function wxLoad(){
 const wxOf=r=>WX[wxK(r.lat,r.lon)];
 const f1=v=>v==null?'–':(Math.round(v*10)/10).toFixed(1);
 const f0=v=>v==null?'–':Math.round(v);
-const wetD=x=>x.rn*2>=x.n;
-function wxChip(w,sm){const[i]=wxC(w.c);const d0=w.d[0],rr=wxCat(w.c)>=3||wetD(d0);return `<div class="wxc${sm?' sm':''}${rr?' r':''}"><b>${i}</b>${f0(w.t)}°${sm?'':'<i>오늘 비 '+d0.rn+'/'+d0.n+'</i>'}</div>`}
+const wetD=x=>x.rn*2>=x.n;const wxP=x=>x.n?Math.round(x.rn/x.n*100):0;
+function wxChip(w,sm){const[i]=wxC(w.c);const d0=w.d[0],rr=wxCat(w.c)>=3||wetD(d0);return `<div class="wxc${sm?' sm':''}${rr?' r':''}"><b>${i}</b>${f0(w.t)}°${sm?'':'<i>오늘 비 '+wxP(d0)+'%</i>'}</div>`}
 function wxLine(r){const w=wxOf(r);if(!w)return '';const[i,t]=wxC(w.c),d0=w.d[0],d1=w.d[1],[i1,t1]=wxC(d1.c);
-  const dl=(x,lb,ic,tx)=>`${lb} ${ic?ic+' '+tx+' ':''}${f0(x.mn)}~${f0(x.mx)}° · <span class="${wetD(x)?'rr':''}">비 예보 ${x.rn}/${x.n}개 기관</span>${x.hi>=1?' ('+f0(x.lo)+'~'+f0(x.hi)+' mm)':''}`;
+  const dl=(x,lb,ic,tx)=>`${lb} ${ic?ic+' '+tx+' ':''}${f0(x.mn)}~${f0(x.mx)}° · <span class="${wetD(x)?'rr':''}">비 올 확률 ${wxP(x)}%</span>${x.hi>=1?' ('+f0(x.lo)+'~'+f0(x.hi)+' mm)':''}`;
   const pl=(x,lb)=>{const[a,b2]=wxC(x.c);return dl(x,lb,a,b2)};
   return `<div class="wxp"><b>${i}</b> ${t} ${f1(w.t)}° · 바람 ${f1(w.w)} m/s${w.pr>=0.1?' · 강수 '+f1(w.pr)+' mm/h':''}<br>${dl(d0,'오늘')}<br>${w.am?pl(w.am,'내일 오전'):dl(d1,'내일',i1,t1)}${w.pm?'<br>'+pl(w.pm,'내일 오후'):''}<br><small>${w.n}개 기관 모델 종합</small></div>`}
 function wxRender(){
@@ -555,7 +555,7 @@ function wxRender(){
   const tm=WXT?WXT.slice(5,10).replace('-','/')+' '+WXT.slice(11,16):'';
   bx.querySelector('.wh span').textContent=(WXLIVE?'실시간 ':'저장값 ')+tm;
   bx.querySelector('tbody').innerHTML=wip.map(([t,r])=>{const w=wxOf(r);if(!w)return '';const[i]=wxC(w.c),d0=w.d[0],d1=w.d[1],[i1]=wxC(d1.c);
-    return `<tr><td><b style="color:${COL[t]||'#333'}">${TN(t)}</b> ${r.id.slice(3)}</td><td>${i} ${f0(w.t)}°</td><td class="n hide-s">${f1(w.w)}m/s</td><td class="n ${wetD(d0)?'rr':''}">오늘 비 ${d0.rn}/${d0.n}</td>${w.am?`<td class="n ${wetD(w.am)?'rr':''}">내일 오전 ${wxC(w.am.c)[0]} ${w.am.rn}/${w.am.n}</td><td class="n ${wetD(w.pm)?'rr':''}">오후 ${wxC(w.pm.c)[0]} ${w.pm.rn}/${w.pm.n}</td>`:`<td class="n ${wetD(d1)?'rr':''}">내일 ${i1} ${d1.rn}/${d1.n}</td>`}</tr>`}).join('');
+    return `<tr><td><b style="color:${COL[t]||'#333'}">${TN(t)}</b> ${r.id.slice(3)}</td><td>${i} ${f0(w.t)}°</td><td class="n hide-s">${f1(w.w)}m/s</td><td class="n ${wetD(d0)?'rr':''}">오늘 비 ${wxP(d0)}%</td>${w.am?`<td class="n ${wetD(w.am)?'rr':''}">내일 오전 ${wxC(w.am.c)[0]} ${wxP(w.am)}%</td><td class="n ${wetD(w.pm)?'rr':''}">오후 ${wxC(w.pm.c)[0]} ${wxP(w.pm)}%</td>`:`<td class="n ${wetD(d1)?'rr':''}">내일 ${i1} ${wxP(d1)}%</td>`}</tr>`}).join('');
   bx.querySelector('.wa').classList.toggle('on',wxAll);
 }
 const _ph=popHtml;popHtml=function(r){const s=_ph(r);const x=wxLine(r);return x?s.replace(/<\/div>\s*$/,x+'</div>'):s};
