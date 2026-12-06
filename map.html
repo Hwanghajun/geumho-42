@@ -871,7 +871,7 @@ window.kakaoSend=function(text,btn){
 (function(){
 const R=(typeof D!=='undefined'&&D.rows)?D.rows:[];
 const TOTAL=R.length;
-const CREW={"1팀":"손두기(작업지휘자), 안병길(시추운전원), 김기현(작업자), 김준식(유도자)","2팀":"이용호(현장관리), 이재완(시추운전원)","3팀":"홍경식(현장관리), 유상민(시추운전원), 종민석(작업자), 전익종(급수차)","4팀":"송용건(현장관리), 이송배(시추운전원), 이철은(작업자), 김구연(급수차)"};
+const TLB={'2팀':'2팀(금호강 2-3호)'};const CREW={"1팀":"손두기(작업지휘자), 안병길(시추운전원), 김기현(작업자), 김준식(유도자)","2팀":"이용호(현장관리), 이재완(시추운전원)","3팀":"홍경식(현장관리), 유상민(시추운전원), 종민석(작업자), 전익종(급수차)","4팀":"송용건(현장관리), 이송배(시추운전원), 이철은(작업자), 김구연(급수차)"};
 const dates=[...new Set(R.map(r=>r.date))].sort((a,b)=>{const f=x=>{const[m,d]=x.split('/');return +m*100+ +d};return f(a)-f(b)});
 const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const $=id=>document.getElementById(id);
@@ -904,7 +904,7 @@ function render(){
  if(cur.work)L.push('■ 작업내용: '+cur.work);
  L.push('■ 명일 계획: '+(cur.plan||autoPlan).replace(/\n/g,' / '));
  if(cur.issue)L.push('■ 특이사항: '+cur.issue);
- L.push('■ 투입: '+teams.map(t=>t+' '+(CREW[t]||'')).join(' / '));
+ L.push('■ 투입: '+teams.map(t=>(TLB[t]||t)+' '+(CREW[t]||'')).join(' / '));
  L.push('작성: '+cur.writer);
  window.__ibText=L.join('\n');
  $('ib-doc').innerHTML=`
@@ -913,7 +913,7 @@ function render(){
   <tr><th>수 신</th><td><b>한국수자원공사</b></td><th>발 신</th><td><b>중앙컨설턴트(주)</b></td></tr><tr><th>공사명</th><td colspan="3">금호강유역 지하수 기초조사 (자동관측정 설치) · 굴착승인 145공</td></tr>
   <tr><th>원청 / 발주</th><td colspan="3">한국수자원공사 / 중앙컨설턴트(주)</td></tr>
   <tr><th>날 씨</th><td><input data-f="weather" value="${esc(cur.weather)}" placeholder="예) 맑음, 3~12℃"></td><th>투입 장비</th><td><input data-f="equip" value="${esc(cur.equip)}"></td></tr>
-  <tr><th>투입 인원</th><td colspan="3" style="font-size:12px">${teams.map(t=>`<b>${t}</b> ${CREW[t]||''}`).join('<br>')}</td></tr></table>
+  <tr><th>투입 인원</th><td colspan="3" style="font-size:12px">${teams.map(t=>`<b>${TLB[t]||t}</b> ${CREW[t]||''}`).join('<br>')}</td></tr></table>
  <div class="h2">공정 현황</div>
  <table><colgroup><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:40%"></colgroup>
   <tr><th class="dk">금일 계획</th><th class="dk">금일 완료</th><th class="dk">누계 완료 / 계획누계</th><th class="dk">전체 공정률 (${TOTAL}공 기준)</th></tr>
