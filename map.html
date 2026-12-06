@@ -426,7 +426,7 @@ function renderTop(){
   if(DONE.size===rows.length)dd.innerHTML=rows.length+'공 전체 완료';
   else if(df>0)dd.innerHTML=`착수 <b>D-${df}</b> · ${days[0]}(${r0.dow}) ${START.time}`;
   else if(now0>last)dd.innerHTML='계획 일정 지남';
-  else{const i=days.findIndex(isToday);if(i>=0)dd.innerHTML=`작업 <b>${i+1}</b>일차 / ${days.length}일`;else{const nx=days.find(d=>dt(d)>now0);dd.innerHTML=`다음 작업 <b>${nx}</b>`}}
+  else{const n=days.filter(d=>dt(d)<=now0).length;dd.innerHTML=`총 ${days.length}일 중 <b>${n}</b>일 작업`}
   const pct=Math.round(DONE.size/rows.length*1000)/10;
   document.getElementById('prog').innerHTML=`<div class="g-pg-sum">완료 <b>${DONE.size}</b> / ${rows.length}공<i>${pct}%</i></div>`+TEAMS.flatMap(t=>{const oa=order(t),nx=nextOf(t);return (t.startsWith('2')?[['2팀(구)',oa.filter(r=>OLD2.has(r.date))],['2팀(신)',oa.filter(r=>!OLD2.has(r.date))]]:[[TN(t),oa]]).map(([lb,o])=>{const dn=o.filter(r=>DONE.has(r.id)).length;
     return `<div class="g-pg-row ${TK(t)}"><span>${lb} <b>${dn}/${o.length}</b></span><div class="g-cells" role="img" aria-label="${lb} ${o.length}공 중 ${dn}공 완료">${o.map(r=>`<i class="${DONE.has(r.id)?'d':r===nx?'n':''}"></i>`).join('')}</div></div>`})}).join('');
