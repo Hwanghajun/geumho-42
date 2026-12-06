@@ -184,7 +184,7 @@ h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em;text-wrap:balan
 .leaflet-control-scale-line{border-color:var(--ink);font-family:var(--fn);color:var(--ink)}
 .leaflet-tooltip{font:600 11px/17px var(--f);border-color:var(--line);border-radius:4px;color:var(--ink)}
 .g-pinw{overflow:visible}
-.g-pin.cand{border-radius:2px;transform:translate(-50%,-50%) rotate(45deg);width:16px;height:16px;padding:0;font-size:8px;display:flex;align-items:center;justify-content:center}.g-pin.cand .gn{transform:rotate(-45deg)}.g-pin.cand .g-alt{transform:rotate(-45deg)}.g-candb{display:inline-block;margin-left:4px;padding:0 5px;border:1.5px solid var(--tc,#555);border-radius:3px;font-size:10.5px;color:var(--tc,#555);background:#fff}.g-pin{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:600 9px/1 var(--fn);padding:2.5px 3.5px 2px;border-radius:4px;background:var(--tc);color:#fff;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45);white-space:nowrap;cursor:pointer}
+.g-pin.cand{border-radius:0;transform:translate(-50%,-50%);width:23px;height:23px;padding:0;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:none;box-shadow:none;-webkit-font-smoothing:antialiased}.g-pinw:has(.g-pin.cand){filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 1px 2px rgba(0,0,0,.45))}.g-candb{display:inline-block;margin-left:4px;padding:0 5px;border:1.5px solid var(--tc,#555);border-radius:3px;font-size:10.5px;color:var(--tc,#555);background:#fff}.g-pin{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:600 9px/1 var(--fn);padding:2.5px 3.5px 2px;border-radius:4px;background:var(--tc);color:#fff;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45);white-space:nowrap;cursor:pointer}
 .g-pin.hz:after{content:'';position:absolute;right:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#ffb020;border:1.5px solid #fff}
 .g-pin .gx{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font:900 20px/1 var(--fn);color:#e11d2a;text-shadow:0 0 2px #fff,0 0 2px #fff;pointer-events:none;font-style:normal}
 .g-pin.done{background:#fff;color:var(--ok);border-color:var(--ok);box-shadow:0 1px 2px rgba(0,0,0,.3);opacity:.92}
@@ -871,7 +871,7 @@ window.kakaoSend=function(text,btn){
 (function(){
 const R=(typeof D!=='undefined'&&D.rows)?D.rows:[];
 const TOTAL=R.length;
-const CREW={"1팀":"손두기(작업지휘자), 안병길(시추운전원), 김기현(작업자), 김준식(유도자)","2팀":"이용호(작업지휘자), 윤정국(시추운전원), 이형주(작업자), 명대원(유도자)"};
+const CREW={"1팀":"손두기(작업지휘자), 안병길(시추운전원), 김기현(작업자), 김준식(유도자)","2팀":"이재완(현장소장)","3팀":"홍경식(현장관리), 유상민(시추운전원), 종민석(작업자), 전익종(급수차)","4팀":"송용건(현장관리), 이송배(시추운전원), 이철은(작업자), 김구연(급수차)"};
 const dates=[...new Set(R.map(r=>r.date))].sort((a,b)=>{const f=x=>{const[m,d]=x.split('/');return +m*100+ +d};return f(a)-f(b)});
 const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const $=id=>document.getElementById(id);
