@@ -910,7 +910,7 @@ function render(){
  $('ib-doc').innerHTML=`
  <div class="top"><div><div class="en">DAILY PROGRESS REPORT</div><div class="ko">일일공정보고</div></div><div class="r">${full(dk)}<br>보고: 중앙컨설턴트(주) → 한국수자원공사<br>작성자 <input data-f="writer" value="${esc(cur.writer)}" style="width:90px;border:none;border-bottom:1px solid #999;text-align:center"></div></div>
  <table><colgroup><col style="width:14%"><col style="width:36%"><col style="width:14%"><col style="width:36%"></colgroup>
-  <tr><th>수 신</th><td><b>한국수자원공사</b></td><th>발 신</th><td><b>중앙컨설턴트(주)</b></td></tr><tr><th>공사명</th><td colspan="3">금호강유역 지하수 기초조사 (자동관측정 설치) · 굴착승인 42공</td></tr>
+  <tr><th>수 신</th><td><b>한국수자원공사</b></td><th>발 신</th><td><b>중앙컨설턴트(주)</b></td></tr><tr><th>공사명</th><td colspan="3">금호강유역 지하수 기초조사 (자동관측정 설치) · 굴착승인 145공</td></tr>
   <tr><th>원청 / 발주</th><td>한국수자원공사 / 중앙컨설턴트(주)</td><th>도급 / 수행</th><td>(주)이오지오텍 / 제이씨이앤지</td></tr>
   <tr><th>날 씨</th><td><input data-f="weather" value="${esc(cur.weather)}" placeholder="예) 맑음, 3~12℃"></td><th>투입 장비</th><td><input data-f="equip" value="${esc(cur.equip)}"></td></tr>
   <tr><th>투입 인원</th><td colspan="3" style="font-size:12px">${teams.map(t=>`<b>${t}</b> ${CREW[t]||''}`).join('<br>')}</td></tr></table>
@@ -987,7 +987,7 @@ function render(){
  $('jb-doc').innerHTML=`
  <div class="top"><div><div class="en">WEEKLY PROGRESS REPORT</div><div class="ko">주간공정보고</div></div><div class="r">${wi+1}주차 · ${key(s)}(월) ~ ${key(e)}(일)<br>보고: 중앙컨설턴트(주) → 한국수자원공사<br>작성자 <input data-jf="writer" value="${esc(cur.writer)}" style="width:90px;border:none;border-bottom:1px solid #999;text-align:center"></div></div>
  <table><colgroup><col style="width:14%"><col style="width:36%"><col style="width:14%"><col style="width:36%"></colgroup>
-  <tr><th>수 신</th><td><b>한국수자원공사</b></td><th>발 신</th><td><b>중앙컨설턴트(주)</b></td></tr><tr><th>공사명</th><td colspan="3">금호강유역 지하수 기초조사 (자동관측정 설치) · 굴착승인 42공</td></tr>
+  <tr><th>수 신</th><td><b>한국수자원공사</b></td><th>발 신</th><td><b>중앙컨설턴트(주)</b></td></tr><tr><th>공사명</th><td colspan="3">금호강유역 지하수 기초조사 (자동관측정 설치) · 굴착승인 145공</td></tr>
   <tr><th>원청 / 발주</th><td>한국수자원공사 / 중앙컨설턴트(주)</td><th>도급 / 수행</th><td>(주)이오지오텍 / 제이씨이앤지</td></tr></table>
  <div class="h2">공정 요약</div>
  <table><colgroup><col style="width:17%"><col style="width:17%"><col style="width:22%"><col style="width:44%"></colgroup>
