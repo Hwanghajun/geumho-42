@@ -324,6 +324,60 @@ body{background:var(--paper)}
 
 /* 워터마크는 은은하게 */
 #wm-foot{color:rgba(31,51,82,.4)}
+
+/* ── 업그레이드: 남은 일정 ── */
+.g-plan{padding:6px 12px 4px}
+.g-plan details,.g-near{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh1)}
+.g-plan summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:11px 12px;font-size:13px;font-weight:700;color:var(--ink)}
+.g-plan summary::-webkit-details-marker{display:none}
+.g-plan summary em{font-style:normal;font-size:11px;font-weight:600;color:#5b6b80;background:#f1f4f8;border-radius:999px;padding:2px 9px}
+.g-pl-head{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+.g-pl-t{font-size:11px;color:#334155;display:inline-flex;align-items:center;gap:5px;background:var(--ts);border-radius:999px;padding:2px 9px}
+.g-pl-t i{width:7px;height:7px;border-radius:50%;background:var(--tc)}
+.g-pl-t b{color:var(--tc)}
+.g-pl-grid{padding:0 8px 4px}
+.g-pl-r{display:grid;grid-template-columns:44px repeat(4,1fr);gap:4px;align-items:start;padding:5px 4px;border-top:1px solid var(--line2)}
+.g-pl-hd{border-top:0;font-size:10px;font-weight:700;color:var(--tc,#667);padding-bottom:2px}
+.g-pl-hd>div{color:var(--tc)}
+.g-pl-d{font-size:11.5px;line-height:1.15}
+.g-pl-d small{display:block;color:#8a95a5;font-size:10px}
+.g-pl-c{display:flex;flex-wrap:wrap;gap:3px}
+.g-pl-h{font:700 11px/1 var(--fn,monospace);padding:4px 5px;border-radius:6px;background:var(--ts);color:var(--tc);cursor:pointer;font-variant-numeric:tabular-nums}
+.g-pl-h:hover{background:var(--tc);color:#fff}
+.g-pl-0{color:#c3cad4;font-size:11px;padding:3px 2px}
+.g-pl-n{margin:0;padding:4px 12px 10px;font-size:10.5px;color:#8a95a5}
+.g-pl-none{padding:12px;text-align:center;font-size:13px}
+
+/* ── 업그레이드: 가까운 공 ── */
+.g-near{margin:8px 12px 2px;overflow:hidden}
+.g-near-go{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border:0;background:linear-gradient(180deg,#f7fbff,#edf4ff);color:#1a5fd0;font-size:13px;font-weight:700;cursor:pointer}
+.g-near-go:disabled{opacity:.6}
+.g-near-h{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 6px;font-size:13px}
+.g-near-x{border:1px solid var(--line);background:#fff;border-radius:999px;font-size:11px;padding:3px 10px;cursor:pointer;color:#475569}
+.g-near-i{display:grid;grid-template-columns:56px 1fr auto;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--line2);cursor:pointer;border-left:3px solid var(--tc)}
+.g-near-i:hover{background:#f8fafc}
+.g-near-k{font:700 12px/1.1 var(--fn,monospace);color:var(--tc);text-align:center}
+.g-near-t{min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.g-near-t b{font-size:13.5px}
+.g-near-t small{font-size:10.5px;color:#7b8798}
+.g-near-t span{font-size:11.5px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-near-b{display:flex;gap:4px}
+.g-near-b .g-b{min-height:30px;padding:0 9px;font-size:11.5px}
+
+/* ── 업그레이드: 공번 상세 카드 ── */
+.g-pc{margin:6px 0 8px;display:flex;flex-direction:column;gap:7px}
+.g-pc-st{align-self:flex-start;font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+.g-pc-st.ok{background:#e2f4e8;color:#14803f}
+.g-pc-st.wt{background:#fff2d9;color:#9a5200}
+.g-pc-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:5px}
+.g-pc-kv>div{background:#f4f7fb;border-radius:8px;padding:5px 7px;line-height:1.2}
+.g-pc-kv small{display:block;font-size:9.5px;color:#7b8798}
+.g-pc-kv b{font-size:12.5px;font-variant-numeric:tabular-nums;color:#0f1e36}
+.g-pc-lay{display:flex;height:26px;border-radius:7px;overflow:hidden;font-size:9.5px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(15,30,54,.08)}
+.g-pc-lay span{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;overflow:hidden;white-space:nowrap;line-height:1.05;color:#3b2f20}
+.g-pc-lay span small{font-weight:600;font-size:8.5px;opacity:.75}
+.g-pc-lay .ly-f{background:#d9cbb3}.g-pc-lay .ly-s{background:#f2e3a6}.g-pc-lay .ly-c{background:#e6c6a0}.g-pc-lay .ly-w{background:#c9d8c2}.g-pc-lay .ly-r{background:#b8c2cf}
+.g-pc-cp{align-self:flex-start;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:11px;padding:3px 10px;cursor:pointer;color:#334155}
 </style></head>
 <body><div id="app"><aside id="side">
 <header id="top"><div class="g-title"><div><p class="g-eye">금호강유역 지하수 기초조사 · 자동관측정 설치</p><h1>굴착승인 총152공 동선</h1></div><span class="g-dday" id="dday"></span></div><div class="g-rule" role="note"><b>굴착 원칙</b><span>공당 <em>10.5 m</em> 굴착 · 장비 1대당 하루 <em>3공 이상</em> 작업 · <em>07:40</em> TBM<br><em>08시부터 일몰까지</em> 작업시간 준수</span></div><div class="g-prog" id="prog"></div></header>
@@ -1253,4 +1307,82 @@ img{-webkit-user-drag:none}
  el('tbmC').onclick=async()=>{const t=el('tbmX').value;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}if(!ok){const x=el('tbmX');x.focus();x.select();try{ok=document.execCommand('copy')}catch(e){}}toast(ok?'복사했습니다. 밴드에 붙여넣으세요.':'문구를 길게 눌러 전체 선택 후 복사해 주세요.')};
 })();
 </script>
-</body></html>
+<script id="upgrade">(function(){
+const $=id=>document.getElementById(id);
+const esc2=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dN=d=>{const[a,b]=String(d).split('/');return (+a)*100+(+b)};
+const TKc=t=>{try{return TK(t)}catch(e){return /^1/.test(t)?'t1':/^2/.test(t)?'t2':/^3/.test(t)?'t3':'t4'}};
+const TNc=t=>String(t).replace(/\s*\(.*\)$/,'');
+const isDone=r=>{try{return DONE.has(r.id)}catch(e){return false}};
+const naviU=r=>{try{return naviURL(r)}catch(e){return r.kakao}};
+const live=()=>rows.filter(r=>r.team!=='후보지점');
+
+/* ── 1. 남은 일정 한눈에 ── */
+function renderPlan(){
+  let box=$('g-plan');
+  if(!box){box=document.createElement('section');box.id='g-plan';box.className='g-plan';const nx=$('next');nx.parentNode.insertBefore(box,nx.nextSibling)}
+  const left=live().filter(r=>!isDone(r));
+  const teams=['t1','t2','t3','t4'];
+  const byT={};teams.forEach(k=>byT[k]=left.filter(r=>TKc(r.team)===k));
+  const dates=[...new Set(left.map(r=>r.date))].sort((a,b)=>dN(a)-dN(b));
+  const tname={};left.forEach(r=>{tname[TKc(r.team)]=TNc(r.team)});
+  const head=teams.filter(k=>byT[k].length).map(k=>`<span class="g-pl-t ${k}"><i></i>${esc2(tname[k]||k)} <b>${byT[k].length}</b></span>`).join('');
+  const last=dates[dates.length-1];
+  const body=dates.map(d=>{const g=left.filter(r=>r.date===d);const dow=(g[0]&&g[0].dow)||'';
+    const cells=teams.map(k=>{const xs=g.filter(r=>TKc(r.team)===k).sort((a,b)=>(a.tseq||0)-(b.tseq||0));
+      return `<div class="g-pl-c ${k}">${xs.map(r=>`<span class="g-pl-h" data-focus="${r.no}" title="${esc2(r.addr)}">${r.id.slice(3)}</span>`).join('')||'<span class="g-pl-0">–</span>'}</div>`}).join('');
+    return `<div class="g-pl-r"><div class="g-pl-d"><b>${d}</b><small>${dow}</small></div>${cells}</div>`}).join('');
+  box.innerHTML=`<details open><summary><span>🗓 남은 일정</span><em>${left.length}공 · ${dates.length}일${last?` · ~${last}`:''}</em></summary>
+   <div class="g-pl-head">${head}</div>
+   <div class="g-pl-grid"><div class="g-pl-r g-pl-hd"><div></div>${teams.map(k=>`<div class="${k}">${esc2(tname[k]||'')}</div>`).join('')}</div>${body||'<div class="g-pl-none">남은 공이 없습니다 🎉</div>'}</div>
+   <p class="g-pl-n">공번을 누르면 지도에서 위치가 열립니다.</p></details>`;
+}
+
+/* ── 2. 내 위치 · 가까운 공 ── */
+function hav(a,b,c,d){const R=6371,t=Math.PI/180,x=(c-a)*t,y=(d-b)*t,h=Math.sin(x/2)**2+Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+let me=null,meMk=null;
+function renderNear(){
+  let box=$('g-near');
+  if(!box){box=document.createElement('section');box.id='g-near';box.className='g-near';const pl=$('g-plan');pl.parentNode.insertBefore(box,pl)}
+  if(!me){box.innerHTML=`<button type="button" class="g-near-go" id="g-near-go"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg>내 위치에서 가까운 공 찾기</button>`;return}
+  const list=live().filter(r=>!isDone(r)).map(r=>({r,d:hav(me[0],me[1],r.lat,r.lon)})).sort((a,b)=>a.d-b.d).slice(0,4);
+  box.innerHTML=`<div class="g-near-h"><b>📍 내 위치에서 가까운 공</b><button type="button" class="g-near-x" id="g-near-re">다시 찾기</button></div>`+
+   list.map(({r,d})=>`<div class="g-near-i ${TKc(r.team)}" data-focus="${r.no}"><span class="g-near-k">${d<1?Math.round(d*1000)+' m':d.toFixed(1)+' km'}</span><div class="g-near-t"><b>${r.id}</b><small>${esc2(TNc(r.team))} · ${r.date}(${r.dow})</small><span>${esc2(r.addr)}</span></div><div class="g-near-b"><a class="g-b kn" href="${naviU(r)}" target="_blank" rel="noopener">내비</a><a class="g-b k" href="${r.kakao}" target="_blank" rel="noopener">카카오</a></div></div>`).join('')+
+   `<p class="g-pl-n">직선거리 기준입니다.</p>`;
+}
+function locate(){
+  if(!navigator.geolocation){try{toast('이 기기에서는 위치 기능을 쓸 수 없습니다.')}catch(e){};return}
+  const b=$('g-near-go')||$('g-near-re');if(b){b.disabled=true;b.textContent='위치 확인 중…'}
+  navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];renderNear();
+    try{if(map&&window.L){if(!meMk)meMk=L.circleMarker(me,{radius:8,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1}).bindTooltip('내 위치').addTo(map);else meMk.setLatLng(me)}}catch(e){}},
+   e=>{renderNear();try{toast(e&&e.code===1?'위치 권한이 꺼져 있습니다. 브라우저 설정에서 위치를 허용해 주세요.':'위치를 가져오지 못했습니다.')}catch(_){}} ,{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#g-near-go,#g-near-re');if(t){e.preventDefault();e.stopPropagation();locate()}},true);
+
+/* ── 3. 공번 상세 카드 ── */
+const _ph=popHtml;
+popHtml=function(r){
+  let h=_ph(r);
+  const f=(window.DONE_FIXED||{})[r.id];const dn=isDone(r);
+  const lg=window.JUS_LOGS&&JUS_LOGS[r.id];
+  const st=f?'<span class="g-pc-st ok">시추 완료</span>':dn?'<span class="g-pc-st ok">완료</span>':`<span class="g-pc-st wt">예정 ${r.date}(${r.dow})</span>`;
+  const kv=[];
+  if(f){kv.push(['굴진',f.depth+' m'],['케이싱',(f.cas||'-')+' m'],['지하수위',(f.gw?'GL-'+f.gw:'-')+' m'])}
+  if(r.z!=null)kv.push(['표고','EL '+r.z+' m']);
+  let lay='';
+  if(lg&&lg.layers&&lg.layers.length){let top=0;lay='<div class="g-pc-lay">'+lg.layers.filter(l=>l&&l.bot!=null&&l.bot!=='').map(l=>{const b=parseFloat(l.bot),w=Math.max(8,(b-top));const s=`<span style="flex:${w}" class="ly-${/매립/.test(l.name)?'f':/퇴적|충적/.test(l.name)?'s':/붕적/.test(l.name)?'c':/풍화/.test(l.name)?'w':'r'}" title="${esc2(l.name)} ${top.toFixed(1)}~${b.toFixed(1)} m">${esc2(l.name)}<small>${b.toFixed(1)}</small></span>`;top=b;return s}).join('')+'</div>'}
+  const sum=`<div class="g-pc">${st}${kv.length?`<div class="g-pc-kv">${kv.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`:''}${lay}<button type="button" class="g-pc-cp" data-cp="${r.id} ${r.addr} (${r.lat.toFixed(6)}, ${r.lon.toFixed(6)})">위치 복사</button></div>`;
+  return h.replace(/<\/h3>/,'</h3>'+sum);
+};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cp]');if(!b)return;e.preventDefault();e.stopPropagation();const t=b.dataset.cp;
+  const ok=()=>{b.textContent='✓ 복사됨';setTimeout(()=>b.textContent='위치 복사',1800)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>{try{toast(t)}catch(_){}});else{try{toast(t)}catch(_){}}},true);
+
+/* refresh 연결 */
+const _rf=refresh;refresh=function(){_rf.apply(this,arguments);try{renderPlan();renderNear();syncOrder()}catch(e){}};
+function syncOrder(){const o=getComputedStyle($('next')).order;['g-near','g-plan'].forEach(id=>{const e=$(id);if(e)e.style.order=o})}
+window.addEventListener('resize',()=>{try{syncOrder()}catch(e){}});
+function boot(){try{renderPlan();renderNear();syncOrder()}catch(e){console.warn(e)}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,50));else setTimeout(boot,50);
+})();
+</script></body></html>
