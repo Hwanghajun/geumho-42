@@ -254,7 +254,8 @@ body.hideR2 path.r2{display:none}
 @keyframes gblink{0%{opacity:1}50%{opacity:.15}}
 .g-b.miss{background:#ff8a00!important;color:#fff!important;border-color:#ff8a00!important;font-weight:800;animation:gblink 1s steps(1,end) infinite}
 .g-miss{flex-basis:100%;margin-top:4px;font-size:12.5px;font-weight:700;color:#b35c00;background:#fff1dc;border:1px solid #ffb35c;border-radius:6px;padding:4px 8px}
-.lbid{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:zoom-in}.wmm{display:block;font-size:6px!important;color:#5b6b7b;font-weight:600;line-height:1.05}html body .wxbox table{font-size:7px!important}html body .wxbox tr.wxhd td{font-size:6px!important}html body .wxbox .wh b{font-size:8px!important}html body .wxbox .wh span{font-size:6.5px!important}html body .wxbox td{padding:0 2px!important}html body .wxbox button{font-size:7px!important;min-height:16px!important;padding:0 4px!important}html body .wxbox{max-width:215px!important}</style><style id="polish">/* ── 세련된 업데이트 (polish) ── */
+.lbid{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:zoom-in}.wmm{display:block;font-size:6px!important;color:#5b6b7b;font-weight:600;line-height:1.05}html body .wxbox table{font-size:7px!important}html body .wxbox tr.wxhd td{font-size:6px!important}html body .wxbox .wh b{font-size:8px!important}html body .wxbox .wh span{font-size:6.5px!important}html body .wxbox td{padding:0 2px!important}html body .wxbox button{font-size:7px!important;min-height:16px!important;padding:0 4px!important}html body .wxbox{max-width:215px!important}</style><style id="pfont">@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+</style><style id="polish">/* ── 세련된 업데이트 (polish) ── */
 :root{--ink:#0f1e36;--paper:#f3f5f9;--line:#e0e6ee;--line2:#edf1f6;--sh1:0 1px 2px rgba(15,30,54,.06),0 2px 8px rgba(15,30,54,.05);--sh2:0 4px 16px rgba(15,30,54,.10)}
 body{background:var(--paper)}
 #side{background:var(--paper)}
@@ -378,6 +379,61 @@ body{background:var(--paper)}
 .g-pc-lay span small{font-weight:600;font-size:8.5px;opacity:.75}
 .g-pc-lay .ly-f{background:#d9cbb3}.g-pc-lay .ly-s{background:#f2e3a6}.g-pc-lay .ly-c{background:#e6c6a0}.g-pc-lay .ly-w{background:#c9d8c2}.g-pc-lay .ly-r{background:#b8c2cf}
 .g-pc-cp{align-self:flex-start;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:11px;padding:3px 10px;cursor:pointer;color:#334155}
+
+/* ── v2: 더 세련되게 ── */
+:root{--f:"Pretendard Variable",Pretendard,"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+body,#side,button,input,.g-b{font-family:var(--f)}
+body{-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+
+/* 머리: 등고선 무늬 + 은은한 빛 */
+#top{position:relative;overflow:hidden;background:
+ radial-gradient(120% 80% at 100% 0%,rgba(59,130,246,.28) 0%,rgba(59,130,246,0) 55%),
+ radial-gradient(90% 70% at 0% 100%,rgba(20,184,166,.18) 0%,rgba(20,184,166,0) 60%),
+ linear-gradient(165deg,#132a4f 0%,#0b1830 75%)}
+#top::before{content:"";position:absolute;inset:-20px;pointer-events:none;opacity:.10;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260' viewBox='0 0 420 260'><g fill='none' stroke='white' stroke-width='1'><path d='M-10 60 C80 20 160 100 250 60 S400 30 440 70'/><path d='M-10 90 C80 50 160 130 250 90 S400 60 440 100'/><path d='M-10 120 C90 80 170 160 260 120 S400 90 440 130'/><path d='M-10 150 C90 110 170 190 260 150 S400 120 440 160'/><path d='M-10 180 C100 140 180 220 270 180 S400 150 440 190'/><path d='M-10 210 C100 170 180 250 270 210 S400 180 440 220'/></g></svg>") center/420px 260px repeat}
+#top>*{position:relative}
+#top h1{font-size:21px;font-weight:800;letter-spacing:-.03em}
+.g-eye{text-transform:none}
+.g-pg-sum b{font-weight:800;background:linear-gradient(180deg,#fff,#b9cff5);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* 팀 카드: 살짝 띄운 느낌 */
+.g-nx{background:linear-gradient(180deg,#fff 0%,#fbfcfe 100%)}
+.g-nx-id{font-weight:800;letter-spacing:-.02em}
+.g-nx-b .g-b.kn{background:linear-gradient(180deg,#2f7bf0,#1f63d6);border-color:#1f63d6}
+
+/* 섹션 공통 카드 느낌 */
+.g-tools a,.g-plan details,.g-near,#gcontact{backdrop-filter:saturate(1.1)}
+
+/* 연락처: 표처럼 정렬 */
+#gcontact>div[style*="display:flex"]{display:grid!important;grid-template-columns:70px 54px 1fr;align-items:center;gap:6px!important;padding:3px 0 3px 8px!important;border-bottom:1px dashed #eef1f5}
+#gcontact>div[style*="display:flex"] span{width:auto!important}
+#gcontact a[href^="tel:"]{justify-self:start;display:inline-flex;align-items:center;height:22px;line-height:22px;padding:0 9px;border-radius:999px;background:#e8f4f6;font-size:12px}
+#gcontact a[href^="tel:"]::before{content:"☎";font-size:10px;margin-right:4px;opacity:.7}
+#gcontact>div:not([style*="display:flex"]){margin-top:10px!important;padding:5px 8px;border-radius:7px;background:#f4f7fb}
+
+/* 찾기 · 필터 칩 */
+.g-chips button,.g-chips a{border-radius:999px!important;transition:background .12s,color .12s}
+
+/* 일정 목록 */
+.g-day>header{display:flex;align-items:baseline;gap:8px;padding:14px 14px 6px}
+.g-day h2{font-weight:800;letter-spacing:-.02em}
+.g-day h2 small{font-weight:600;color:#6b7a8f}
+.g-badge{background:#0f1e36;color:#fff;border-radius:999px;font-size:10.5px;font-weight:700;padding:2px 8px}
+.g-sun{margin-left:auto;font-size:10.5px;color:#7b8798}
+.g-team{border-radius:12px!important;overflow:hidden;border:1px solid var(--line)!important;box-shadow:var(--sh1);background:#fff;margin:0 12px 10px!important}
+.g-team>header{background:linear-gradient(90deg,var(--ts) 0%,#fff 100%)!important;padding:9px 12px!important}
+.g-team>header em{font-style:normal;font-weight:800;color:var(--tc);background:#fff;border-radius:999px;padding:1px 8px;box-shadow:inset 0 0 0 1px var(--ts)}
+.g-area{font-size:11px!important;color:#7b8798!important;padding:4px 12px 2px!important}
+.g-row{border-left-width:3px!important;padding:9px 10px 9px 10px!important;transition:background .12s}
+.g-row:hover{background:#f8fafc}
+.g-seq{box-shadow:0 1px 3px rgba(15,30,54,.18)}
+.g-id{font-weight:800;letter-spacing:-.01em;text-decoration:none!important;border-bottom:1px dashed currentColor}
+.g-l2{display:flex;flex-wrap:wrap;align-items:center;gap:4px!important;margin-top:4px}
+.g-l2 .g-meta{flex-basis:100%;font-size:11px;color:#7b8798}
+.g-l2 .g-b.s{min-height:26px;padding:0 9px;border-radius:7px;font-size:11px}
+.g-chk{transition:transform .12s}
+.g-chk:hover{transform:scale(1.06)}
+.g-tools #gcontact a[href^="tel:"]{min-height:0!important;height:24px;box-shadow:none!important;border:0!important;padding:0 10px!important;gap:0;justify-content:flex-start;width:auto}
 </style></head>
 <body><div id="app"><aside id="side">
 <header id="top"><div class="g-title"><div><p class="g-eye">금호강유역 지하수 기초조사 · 자동관측정 설치</p><h1>굴착승인 총152공 동선</h1></div><span class="g-dday" id="dday"></span></div><div class="g-rule" role="note"><b>굴착 원칙</b><span>공당 <em>10.5 m</em> 굴착 · 장비 1대당 하루 <em>3공 이상</em> 작업 · <em>07:40</em> TBM<br><em>08시부터 일몰까지</em> 작업시간 준수</span></div><div class="g-prog" id="prog"></div></header>
