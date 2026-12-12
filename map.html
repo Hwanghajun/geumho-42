@@ -1406,12 +1406,15 @@ function renderNear(){
    list.map(({r,d})=>`<div class="g-near-i ${TKc(r.team)}" data-focus="${r.no}"><span class="g-near-k">${d<1?Math.round(d*1000)+' m':d.toFixed(1)+' km'}</span><div class="g-near-t"><b>${r.id}</b><small>${esc2(TNc(r.team))} · ${r.date}(${r.dow})</small><span>${esc2(r.addr)}</span></div><div class="g-near-b"><a class="g-b kn" href="${naviU(r)}" target="_blank" rel="noopener">내비</a><a class="g-b k" href="${r.kakao}" target="_blank" rel="noopener">카카오</a></div></div>`).join('')+
    `<p class="g-pl-n">직선거리 기준입니다.</p>`;
 }
+const GH='https://hwanghajun.github.io/geumho-42/map.html?near=1';
+const onGH=/github[.]io$/.test(location.hostname);
 function locate(){
+  if(!onGH&&(window.FRAMED||window.self!==window.top)){window.open(GH,'_blank','noopener');return}
   if(!navigator.geolocation){try{toast('이 기기에서는 위치 기능을 쓸 수 없습니다.')}catch(e){};return}
   const b=$('g-near-go')||$('g-near-re');if(b){b.disabled=true;b.textContent='위치 확인 중…'}
   navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];renderNear();
     try{if(map&&window.L){if(!meMk)meMk=L.circleMarker(me,{radius:8,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1}).bindTooltip('내 위치').addTo(map);else meMk.setLatLng(me)}}catch(e){}},
-   e=>{renderNear();try{toast(e&&e.code===1?'위치 권한이 꺼져 있습니다. 브라우저 설정에서 위치를 허용해 주세요.':'위치를 가져오지 못했습니다.')}catch(_){}} ,{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+   e=>{renderNear();try{toast(e&&e.code===1?'위치 권한이 꺼져 있습니다. 휴대폰 설정 → 앱(크롬·삼성인터넷) → 권한 → 위치를 허용해 주세요. <a href="'+GH+'" target="_blank" rel="noopener" style="color:#fee500;font-weight:700">새 창에서 열기</a>':'위치를 가져오지 못했습니다.')}catch(_){}} ,{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
 }
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#g-near-go,#g-near-re');if(t){e.preventDefault();e.stopPropagation();locate()}},true);
 
@@ -1438,7 +1441,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const _rf=refresh;refresh=function(){_rf.apply(this,arguments);try{renderPlan();renderNear();syncOrder()}catch(e){}};
 function syncOrder(){const o=getComputedStyle($('next')).order;['g-near','g-plan'].forEach(id=>{const e=$(id);if(e)e.style.order=o})}
 window.addEventListener('resize',()=>{try{syncOrder()}catch(e){}});
-function boot(){try{renderPlan();renderNear();syncOrder()}catch(e){console.warn(e)}}
+function boot(){try{renderPlan();renderNear();syncOrder();if(/[?&]near=1/.test(location.search))setTimeout(()=>{locate();const n=$('g-near');if(n)n.scrollIntoView({behavior:'smooth',block:'center'})},400)}catch(e){console.warn(e)}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,50));else setTimeout(boot,50);
 })();
 </script></body></html>
